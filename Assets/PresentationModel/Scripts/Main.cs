@@ -16,7 +16,7 @@ namespace Lessons.Architecture.PM
      
         private void OnDestroy()
         {
-            CharacterViewModel?.Close();
+            CharacterViewModel?.Dispose();
         }
 
     }

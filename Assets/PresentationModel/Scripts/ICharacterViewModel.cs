@@ -1,18 +1,20 @@
 using UnityEngine;
 using System;
+using UniRx;
 
 namespace Lessons.Architecture.PM
 {
     public interface ICharacterViewModel
     {
-        event Action<ICharacterViewModel> OnCharacterChanged;
-        string Name { get; }
-        string Description { get; }
-        Sprite Icon { get; }
-        int CurrentLevel { get; }
-        int CurrentExperience { get; }
-        int RequiredExperience { get; }
-        void Close();
+        IReadOnlyReactiveProperty<string> Name { get; }
+        IReadOnlyReactiveProperty<string> Description { get; }
+        IReadOnlyReactiveProperty<Sprite> Icon { get; }
+        IReadOnlyReactiveProperty<int> CurrentLevel { get; }
+        IReadOnlyReactiveProperty<int> CurrentExperience { get; }
+        IReadOnlyReactiveProperty<int> RequiredExperience { get; }
+        IObservable<CharacterStat[]> Stats { get; }
+
         void LevelUp();
+        void Dispose();
     }
 }

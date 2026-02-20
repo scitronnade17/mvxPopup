@@ -1,25 +1,27 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using UniRx;
 using UnityEngine;
 
 namespace Lessons.Architecture.PM
 {
     public sealed class CharacterViewModel: ICharacterViewModel
     {
-        public event Action<ICharacterViewModel> OnCharacterChanged;
-
-        private UserInfo userInfo;
-        private CharacterInfo characterInfo;
-        private PlayerLevel playerLevel;
-
+        private readonly UserInfo userInfo;
+        private readonly CharacterInfo characterInfo;
+        private readonly PlayerLevel playerLevel;
         public PlayerLevel PlayerLevel => playerLevel;
 
-        public string Name => userInfo.Name;
-        public string Description => userInfo.Description;
-        public Sprite Icon => userInfo.Icon;
-        public int CurrentLevel => playerLevel.CurrentLevel;
-        public int CurrentExperience => playerLevel.CurrentExperience;
-        public int RequiredExperience => playerLevel.RequiredExperience;
-        public CharacterStat[] Stats => characterInfo.GetStats();
+        public IReadOnlyReactiveProperty<string> Name { get; }
+        public IReadOnlyReactiveProperty<string> Description { get; }
+        public IReadOnlyReactiveProperty<Sprite> Icon { get; }
+        public IReadOnlyReactiveProperty<int> CurrentLevel { get; }
+        public IReadOnlyReactiveProperty<int> CurrentExperience { get; }
+        public IReadOnlyReactiveProperty<int> RequiredExperience { get; }
+        public IObservable<CharacterStat[]> Stats { get; }
+
+        private readonly CompositeDisposable disposables = new();
 
         public CharacterViewModel(Character character)
         {
@@ -38,46 +40,34 @@ namespace Lessons.Architecture.PM
                 characterInfo.AddStat(characterStat);
             }
 
-            userInfo.OnNameChanged += _ => OnModelChanged();
-            userInfo.OnDescriptionChanged += _ => OnModelChanged();
-            userInfo.OnIconChanged += _ => OnModelChanged();
-            playerLevel.OnLevelUp += () => OnModelChanged();
-            playerLevel.OnExperienceChanged += _ => OnModelChanged();
+            Name = userInfo.Name;
+            Description = userInfo.Description;
+            Icon = userInfo.Icon;
+            CurrentLevel = playerLevel.CurrentLevel;
+            CurrentExperience = playerLevel.CurrentExperience;
 
-            foreach (var stat in characterInfo.GetStats())
+            RequiredExperience = CurrentLevel
+             .Select(level => 100 * (level + 1))
+             .ToReadOnlyReactiveProperty();
+
+            var statChanges = new List<IObservable<Unit>>();
+
+            var collectionChanges = characterInfo.OnStatAddedAsObservable()
+                .Select(_ => Unit.Default)
+                .Merge(characterInfo.OnStatRemovedAsObservable().Select(_ => Unit.Default));
+
+            statChanges.Add(collectionChanges);
+
+            foreach (var stat in characterInfo.Stats)
             {
-                stat.OnValueChanged += _ => OnModelChanged();
+                statChanges.Add(stat.Value.Select(_ => Unit.Default));
             }
+
+            Stats = Observable.Merge(statChanges)
+                .Select(_ => characterInfo.GetStats()) 
+                .StartWith(characterInfo.GetStats());
         }
 
-        private void OnModelChanged()
-        {
-            OnCharacterChanged?.Invoke(this);
-        }
-
-        public void Close()
-        {
-            UnsubscribeFromEvents();
-        }
-
-        ~CharacterViewModel()
-        {
-            UnsubscribeFromEvents();
-        }
-
-        private void UnsubscribeFromEvents()
-        {
-            userInfo.OnNameChanged -= _ => OnModelChanged();
-            userInfo.OnDescriptionChanged -= _ => OnModelChanged();
-            userInfo.OnIconChanged -= _ => OnModelChanged();
-            playerLevel.OnLevelUp -= () => OnModelChanged();
-            playerLevel.OnExperienceChanged -= _ => OnModelChanged();
-
-            foreach (var stat in characterInfo.GetStats())
-            {
-                stat.OnValueChanged -= _ => OnModelChanged();
-            }
-        }
 
         public void LevelUp()
         {
@@ -88,8 +78,13 @@ namespace Lessons.Architecture.PM
 
             foreach (var stat in characterInfo.GetStats())
             {
-                stat.ChangeValue(stat.Name, stat.Value + 1);
+                stat.ChangeValue(stat.Name.Value, stat.Value.Value + 1);
             }
+        }
+
+        public void Dispose()
+        {
+            disposables.Dispose();
         }
     }
 }

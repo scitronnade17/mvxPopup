@@ -1,3 +1,5 @@
+using System;
+using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +26,8 @@ namespace Lessons.Architecture.PM
 
         private ICharacterViewModel viewModel;
 
+        private readonly CompositeDisposable disposables = new();
+
         private void Awake()
         {
             closeButton.onClick.AddListener(Close);
@@ -34,21 +38,18 @@ namespace Lessons.Architecture.PM
             closeButton.onClick.RemoveListener(Close);
             levelUpButton.onClick.RemoveListener(LevelUp);
 
-            if (viewModel != null)
-            {
-                viewModel.OnCharacterChanged -= UpdateCharacterView;
-            }
+            disposables.Dispose();
         }
 
         public void Show(ICharacterViewModel _viewModel)
         {
+            disposables.Clear();
             if (viewModel != null)
             {
-                viewModel.OnCharacterChanged -= UpdateCharacterView;
+                viewModel.Dispose();
             }
 
             viewModel = _viewModel;
-            viewModel.OnCharacterChanged += UpdateCharacterView;
             
             gameObject.SetActive(true);
             UpdateCharacterView(viewModel);
@@ -56,36 +57,57 @@ namespace Lessons.Architecture.PM
 
         private void UpdateCharacterView(ICharacterViewModel _viewModel)
         {
-            characterName.text = _viewModel.Name;
-            description.text = _viewModel.Description;
-            icon.sprite = _viewModel.Icon;
-            currentLevel.text = $"Level: {_viewModel.CurrentLevel}";
-            currentExperience.text = $"XP: {_viewModel.CurrentExperience}/{_viewModel.RequiredExperience}";
+            viewModel.Name
+                .Subscribe(name => characterName.text = name)
+                .AddTo(disposables);
 
-            progressBarExperience.fillAmount = (float)_viewModel.CurrentExperience / _viewModel.RequiredExperience;
-            if ((float)_viewModel.CurrentExperience != _viewModel.RequiredExperience)
-            {
-                progressBarExperience.sprite = progressBarNotCompleted;
-                levelUpButton.image.sprite = InactiveButton;
-            }
-            else
-            {
-                progressBarExperience.sprite = progressBarCompleted;
-                levelUpButton.image.sprite = ActiveButton;
-            }
+            viewModel.Description
+                .Subscribe(desc => description.text = desc)
+                .AddTo(disposables);
 
-            if (_viewModel is CharacterViewModel model)
-            {
-                var characterStats = model.Stats;
-                for (int i = 0; i < stats.Length && i < characterStats.Length; i++)
-                {
-                    stats[i].text = $"{characterStats[i].Name}: {characterStats[i].Value}";
-                } 
-            }        
+            viewModel.Icon
+                .Subscribe(sprite => icon.sprite = sprite)
+                .AddTo(disposables);
+
+            viewModel.CurrentLevel
+               .CombineLatest(viewModel.CurrentExperience, viewModel.RequiredExperience,
+                   (level, exp, required) => new { level, exp, required })
+               .Subscribe(data => {
+                   currentLevel.text = $"Level: {data.level}";
+                   currentExperience.text = $"XP: {data.exp}/{data.required}";
+
+                   float fillAmount = (float)data.exp / data.required;
+                   progressBarExperience.fillAmount = fillAmount;
+
+                   if (data.exp != data.required)
+                   {
+                       progressBarExperience.sprite = progressBarNotCompleted;
+                       levelUpButton.image.sprite = InactiveButton;
+                       levelUpButton.interactable = false;
+                   }
+                   else
+                   {
+                       progressBarExperience.sprite = progressBarCompleted;
+                       levelUpButton.image.sprite = ActiveButton;
+                       levelUpButton.interactable = true;
+                   }
+               })
+               .AddTo(disposables);
+
+
+            viewModel.Stats
+                .Subscribe(characterStats => {
+                    for (int i = 0; i < stats.Length && i < characterStats.Length; i++)
+                    {
+                        stats[i].text = $"{characterStats[i].Name.Value}: {characterStats[i].Value.Value}";
+                    }
+                })
+                .AddTo(disposables);
         }
 
         public void Close()
         {
+            disposables.Clear();
             gameObject.SetActive(false);
         }
          
