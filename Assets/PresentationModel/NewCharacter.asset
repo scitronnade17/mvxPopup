@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a3cbc801f24a4bb9265623e7099a7, type: 3}
+  m_Name: NewCharacter
+  m_EditorClassIdentifier: 
+  characterName: '@UTHER274'
+  description: I'm the best warrior in the Light Kingdom!
+  icon: {fileID: 21300000, guid: 954d79ad0f5124da59b33552ab47a641, type: 3}
+  stats:
+  - statName: Move Speed
+    baseValue: 20
+  - statName: Stamina
+    baseValue: 25
+  - statName: Dexterity
+    baseValue: 25
+  - statName: Intelligence
+    baseValue: 55
+  - statName: Damage
+    baseValue: 20
+  - statName: Regeneration
+    baseValue: 5

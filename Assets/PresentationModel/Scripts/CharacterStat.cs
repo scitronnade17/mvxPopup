@@ -10,8 +10,9 @@ namespace Lessons.Architecture.PM
 
         public int Value { get; private set; }
 
-        public void ChangeValue(int value)
+        public void ChangeValue(string name, int value)
         {
+            this.Name = name;
             this.Value = value;
             this.OnValueChanged?.Invoke(value);
         }
