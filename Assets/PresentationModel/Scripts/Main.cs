@@ -5,19 +5,21 @@ namespace Lessons.Architecture.PM
     public sealed class Main : MonoBehaviour
     {
         [SerializeField] private Character character;
-        [SerializeField] private CharacterView characterView;
-        public CharacterViewModel CharacterViewModel { get; private set; }
+        [SerializeField] private CharacterPopupView characterPopupView;
+
+        public CharacterPopupViewModel CharacterPopupViewModel { get; private set; }
+        public PlayerLevel PlayerLevel { get; private set; }
 
         private void Start()
         {
-            CharacterViewModel = new(character);
-            characterView.Show(CharacterViewModel);
-        }
-     
-        private void OnDestroy()
-        {
-            CharacterViewModel?.Dispose();
+            PlayerLevel = new PlayerLevel();
+            CharacterPopupViewModel = new CharacterPopupViewModel(character, PlayerLevel);
+            characterPopupView.Show(CharacterPopupViewModel);
         }
 
+        private void OnDestroy()
+        {
+            CharacterPopupViewModel?.Dispose();
+        }
     }
 }

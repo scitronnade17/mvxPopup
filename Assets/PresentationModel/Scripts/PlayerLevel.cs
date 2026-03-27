@@ -8,9 +8,17 @@ namespace Lessons.Architecture.PM
         public IReactiveProperty<int> CurrentLevel = new ReactiveProperty<int>(1);
         public IReactiveProperty<int> CurrentExperience = new ReactiveProperty<int>(0);
 
+        public IObservable<Unit> OnLevelUp { get; private set; }
         public int RequiredExperience
         {
             get { return 100 * (this.CurrentLevel.Value + 1); }
+        }
+
+        public PlayerLevel()
+        {
+            OnLevelUp = CurrentLevel
+                .Skip(1)
+                .Select(_ => Unit.Default);
         }
 
         public void AddExperience(int range)

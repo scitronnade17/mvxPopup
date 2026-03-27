@@ -468,7 +468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   character: {fileID: 11400000, guid: 3cbdc6bc4f019bf4d8344cebdc263583, type: 2}
-  characterView: {fileID: 1912187362}
+  characterPopupView: {fileID: 1912187362}
 --- !u!4 &283329011
 Transform:
   m_ObjectHideFlags: 0
@@ -498,7 +498,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currency: 100
   main: {fileID: 283329010}
-  characterView: {fileID: 1912187362}
+  characterPopupView: {fileID: 1912187362}
 --- !u!1 &293728246
 GameObject:
   m_ObjectHideFlags: 0
@@ -1269,6 +1269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 769345620}
   - component: {fileID: 769345621}
+  - component: {fileID: 769345622}
   m_Layer: 5
   m_Name: Skill (2)
   m_TagString: Untagged
@@ -1324,6 +1325,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &769345622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769345619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 1211350749}
 --- !u!1 &792376951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2267,6 +2281,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1428329088}
   - component: {fileID: 1428329089}
+  - component: {fileID: 1428329090}
   m_Layer: 5
   m_Name: Skill (2)
   m_TagString: Untagged
@@ -2322,6 +2337,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1428329090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428329087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 2083995657}
 --- !u!1 &1502192415
 GameObject:
   m_ObjectHideFlags: 0
@@ -2492,6 +2520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1584143739}
   - component: {fileID: 1584143740}
+  - component: {fileID: 1584143741}
   m_Layer: 5
   m_Name: Skill (1)
   m_TagString: Untagged
@@ -2547,6 +2576,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1584143741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584143738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 293728248}
 --- !u!1 &1662393450
 GameObject:
   m_ObjectHideFlags: 0
@@ -2831,6 +2873,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1905672097}
   - component: {fileID: 1905672098}
+  - component: {fileID: 1905672099}
   m_Layer: 5
   m_Name: Skill (1)
   m_TagString: Untagged
@@ -2886,6 +2929,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1905672099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905672096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 684282551}
 --- !u!1 &1912187357
 GameObject:
   m_ObjectHideFlags: 0
@@ -2899,6 +2955,8 @@ GameObject:
   - component: {fileID: 1912187360}
   - component: {fileID: 1912187359}
   - component: {fileID: 1912187362}
+  - component: {fileID: 1912187364}
+  - component: {fileID: 1912187363}
   m_Layer: 5
   m_Name: Popup
   m_TagString: Untagged
@@ -3011,22 +3069,48 @@ MonoBehaviour:
   characterName: {fileID: 1085324435}
   description: {fileID: 123299639}
   icon: {fileID: 296185209}
+  closeButton: {fileID: 2138992757}
+  characterInfoView: {fileID: 1912187364}
+  statsListView: {fileID: 1912187363}
+--- !u!114 &1912187363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1912187357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91645c84ea7c192448c019e5b82cd736, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statItems:
+  - {fileID: 2089336543}
+  - {fileID: 1905672099}
+  - {fileID: 1428329090}
+  - {fileID: 2043546031}
+  - {fileID: 1584143741}
+  - {fileID: 769345622}
+--- !u!114 &1912187364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1912187357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bc2f27d80fb7d468a3049860650a40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   currentLevel: {fileID: 552504706}
   currentExperience: {fileID: 700566070}
   progressBarExperience: {fileID: 1160797091}
   progressBarCompleted: {fileID: 21300000, guid: ebca5e0b7178447bea6a7fe825585b0a, type: 3}
   progressBarNotCompleted: {fileID: 21300000, guid: c9ea6483ca2494ae892f993fec2cb4a6, type: 3}
-  stats:
-  - {fileID: 820439689}
-  - {fileID: 684282551}
-  - {fileID: 2083995657}
-  - {fileID: 688021302}
-  - {fileID: 293728248}
-  - {fileID: 1211350749}
   levelUpButton: {fileID: 758267737}
-  closeButton: {fileID: 2138992757}
-  InactiveButton: {fileID: 21300000, guid: 9ef0c11205b6f41a88353f491a8396d1, type: 3}
-  ActiveButton: {fileID: 21300000, guid: cf4c106fc0fd9489580b9e716e4eed17, type: 3}
+  inactiveButtonSprite: {fileID: 21300000, guid: 9ef0c11205b6f41a88353f491a8396d1, type: 3}
+  activeButtonSprite: {fileID: 21300000, guid: cf4c106fc0fd9489580b9e716e4eed17, type: 3}
 --- !u!1 &2043546028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3037,6 +3121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2043546029}
   - component: {fileID: 2043546030}
+  - component: {fileID: 2043546031}
   m_Layer: 5
   m_Name: Skill
   m_TagString: Untagged
@@ -3092,6 +3177,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2043546031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043546028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 688021302}
 --- !u!1 &2052600126
 GameObject:
   m_ObjectHideFlags: 0
@@ -3373,6 +3471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2089336541}
   - component: {fileID: 2089336542}
+  - component: {fileID: 2089336543}
   m_Layer: 5
   m_Name: Skill
   m_TagString: Untagged
@@ -3428,6 +3527,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2089336543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089336540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9180d4c45591e24cae53b5992cb4ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statText: {fileID: 820439689}
 --- !u!1 &2138992755
 GameObject:
   m_ObjectHideFlags: 0
